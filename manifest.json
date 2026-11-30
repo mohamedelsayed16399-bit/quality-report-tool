@@ -1,0 +1,19 @@
+{
+  "name": "أداة فرز وتلوين تقارير الجودة",
+  "short_name": "تقارير الجودة",
+  "description": "أداة لفلترة وتلوين وتصدير تقارير جودة المكالمات حسب التيم ليدر",
+  "start_url": "./quality_report_tool.html",
+  "display": "standalone",
+  "background_color": "#0b1015",
+  "theme_color": "#0b1015",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
