@@ -1,4 +1,6 @@
-<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<meta name='viewport' content='width=device-width, initial-scale=1'/>
+<meta name="description" content="أداة تقارير الجودة — مشروع عربي في المتصفح (أداة إنتاجية / خدمة عربية)">
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -1878,6 +1880,9 @@ function writeSheet(wb, name, rows, groupByLeader, isTech){
     cell.alignment = {horizontal:'center', vertical:'middle'};
   });
 }
+</script>
+<script>
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(function(){}); }
 </script>
 </body>
 </html>
