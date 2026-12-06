@@ -95,7 +95,7 @@
     color:var(--text);
     font-family:inherit;
     font-size:12.5px;
-    height:36px;
+    min-height:44px;
   }
   .theme-toggle .icon{
     width:24px;height:24px;border-radius:50%;
@@ -302,7 +302,7 @@
     border:1px solid var(--border);
     font-weight:500;
     padding:0 16px;
-    height:38px;
+    min-height:44px;
     font-size:12.5px;
   }
   .btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
@@ -632,13 +632,13 @@
     padding:14px 20px;margin-bottom:20px;
   }
   .admin-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
-  .admin-lock-label{font-size:13px;color:var(--text);font-weight:600;flex-shrink:0;}
+  .admin-lock-label{font-size:13px;color:var(--text);font-weight:600;flex:1 1 auto;min-width:0;}
   .admin-row input[type=password]{
-    flex:1;min-width:160px;font-family:inherit;background:var(--panel-2);color:var(--text);
-    border:1px solid var(--border);border-radius:10px;padding:0 13px;font-size:13.5px;height:40px;outline:none;
+    flex:1;min-width:min(160px,100%);font-family:inherit;background:var(--panel-2);color:var(--text);
+    border:1px solid var(--border);border-radius:10px;padding:0 13px;font-size:13.5px;min-height:44px;outline:none;
   }
   .admin-row input[type=password]:focus{border-color:var(--accent);}
-  .admin-row .btn{height:40px;padding:0 16px;}
+  .admin-row .btn{min-height:44px;padding:0 16px;}
 
 
   footer{
@@ -646,6 +646,17 @@
     color:var(--muted);
     font-size:11.5px;
     margin-top:30px;
+  }
+
+  /* zoom 200% / شاشات ضيقة جداً (195px): الأزرار تلف بدل ما تفيض */
+  @media (max-width:300px){
+    body{padding:16px 10px 40px;}
+    .btn{white-space:normal;height:auto;min-height:44px;padding:8px 12px;max-width:100%;}
+    .btn-group .btn{flex:1 1 100%;}
+    .admin-card{padding:12px;}
+    .admin-lock-label{flex-basis:100%;}
+    .legend .swatch{max-width:100%;}
+    table{min-width:0 !important;}
   }
 </style>
 </head>
