@@ -288,6 +288,13 @@
     color:var(--accent);
     border:1px solid rgba(45,212,191,.4);
   }
+  .btn-publish{
+    background:#7c2d12;
+    color:#fed7aa;
+    border:2px solid #f97316;
+    box-shadow:0 0 0 2px rgba(249,115,22,.25);
+  }
+  .btn-publish:hover{background:#9a3412;}
   .btn-secondary:hover{background:var(--accent-dim);}
   .btn-ghost{
     background:var(--panel-2);
@@ -722,7 +729,7 @@
         <label>تاريخ ملف اليوم اللي رفعته فوق</label>
         <input type="date" id="accumDate">
       </div>
-      <button class="btn btn-secondary" id="accumAddBtn" disabled>📤 نشر الملف للجميع + إضافته للتراكم</button>
+      <button class="btn btn-publish" id="accumAddBtn" disabled title="نشر عام: أي حد عنده لينك الصفحة هيشوف البيانات دي">⚠️ 📤 نشر الملف للجميع + إضافته للتراكم</button>
     </div>
     <div class="status" id="accumStatus"></div>
 
@@ -1145,6 +1152,20 @@ accumAddBtn.addEventListener('click', async () => {
     return;
   }
   const mk = monthKeyOf(dateStr);
+
+  const pubOk = confirm(
+    `⚠️ تأكيد النشر للجميع\n\n` +
+    `هتنشر دلوقتي:\n` +
+    `• الملف: ${lastUploadedFileName || '(ملف مرفوع)'} (${originalRawRows.length} صف)\n` +
+    `• بتاريخ: ${dateStr} — وهيتضاف لتراكم ${monthLabel(mk)}\n\n` +
+    `النشر ده عام: أي حد يفتح لينك الصفحة هيشوف البيانات دي تلقائيًا من غير ما يرفع أي ملف.\n\n` +
+    `متأكد إنك عايز تنشر؟`
+  );
+  if(!pubOk){
+    accumStatusEl.textContent = 'اتلغى النشر — مفيش حاجة اتنشرت';
+    accumStatusEl.className = 'status';
+    return;
+  }
 
   // نتأكد لحظيًا (مش من الكاش) لو فيه ملف منشور قبل كده لنفس التاريخ عشان مانستبدلوش من غير قصد
   let existingMeta = null;
