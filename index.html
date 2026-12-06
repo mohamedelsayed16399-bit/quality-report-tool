@@ -1109,8 +1109,8 @@ function renderAccumDaysList(monthKey){
     const dayNum = d.slice(8, 10);
     const when = meta.savedAt ? fmtDateTime(meta.savedAt) : '';
     const tip = when ? `آخر نشر: ${when}` : '';
-    const rmBtn = isAdmin ? `<button type="button" class="rm" data-date="${d}" data-month="${monthKey}" title="حذف يوم ${d}">✕</button>` : '';
-    return `<span class="accum-day-chip" title="${tip}"><b>يوم ${dayNum}</b><span class="cnt">${cnt} صف</span>${rmBtn}</span>`;
+    const rmBtn = isAdmin ? `<button type="button" class="rm" data-date="${esc(d)}" data-month="${esc(monthKey)}" title="حذف يوم ${esc(d)}">✕</button>` : '';
+    return `<span class="accum-day-chip" title="${esc(tip)}"><b>يوم ${esc(dayNum)}</b><span class="cnt">${esc(cnt)} صف</span>${rmBtn}</span>`;
   }).join('');
   accumDaysList.querySelectorAll('.rm').forEach(btn => {
     btn.addEventListener('click', async () => {
@@ -1204,7 +1204,7 @@ async function activateAccumMode(monthKey){
   resultsCard.style.display = 'none';
   const first = days[0], last = days[days.length - 1];
   accumModeHint.style.display = 'block';
-  accumModeHint.innerHTML = `📊 <b>وضع التراكم شغال:</b> ${monthLabel(monthKey)} -- من ${first} إلى ${last} (${days.length} يوم، ${rows.length} صف).<br>أي فلترة أو معالجة أو تحميل دلوقتي هتبقى على بيانات الشهر كله، لحد ما تدوس "الرجوع لملف اليوم بس".`;
+  accumModeHint.innerHTML = `📊 <b>وضع التراكم شغال:</b> ${esc(monthLabel(monthKey))} -- من ${esc(first)} إلى ${esc(last)} (${days.length} يوم، ${rows.length} صف).<br>أي فلترة أو معالجة أو تحميل دلوقتي هتبقى على بيانات الشهر كله، لحد ما تدوس "الرجوع لملف اليوم بس".`;
   fnameEl.textContent = `📊 تراكم ${monthLabel(monthKey)} -- ${days.length} يوم -- ${rows.length} صف`;
   fnameEl.classList.remove('placeholder');
   setStatus(`تم تحميل بيانات تراكمية: ${rows.length} صف من ${days.length} يوم`, 'ok');
@@ -1274,6 +1274,7 @@ function classifyNonTech(skill){
   return teWordPattern.test(skill) || /ftth/i.test(skill) || nonTechPattern.test(skill) || specialNonTechSkills.test(skill) || fvWordPattern.test(skill);
 }
 
+function esc(t){return String(t == null ? '' : t).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
 function toNum(v){
   if(v === null || v === undefined || v === '') return null;
   const n = Number(v);
@@ -1360,8 +1361,8 @@ function npsCell(score){
 function treeRow(name, rows, rowClass){
   const s = calcGroupNumbers(rows);
   return `
-    <tr class="${rowClass}">
-      <td class="tree-name">${name}</td>
+    <tr class="${esc(rowClass)}">
+      <td class="tree-name">${esc(name)}</td>
       <td>${s.count}</td>
       ${npsCell(s.nps.score)}
       <td class="detr-cell">${s.nps.total ? s.nps.detractors : '--'}</td>
