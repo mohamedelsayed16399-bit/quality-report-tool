@@ -1036,6 +1036,7 @@ function fmtDateTime(iso){
 // بيجيب كل الأيام المنشورة (بيانات خفيفة: عدد الصفوف + وقت النشر) بدون تحميل الصفوف نفسها
 async function listDayMetas(){
   const metas = {};
+  if(!window.storage || typeof window.storage.list !== 'function') return metas;
   try{
     const res = await window.storage.list(DAY_META_PREFIX, true);
     const keys = (res && res.keys) || [];
@@ -1058,6 +1059,7 @@ async function getDayRows(date){
 }
 
 async function saveDay(date, rows, fileName){
+  if(!window.storage || typeof window.storage.set !== 'function') return;
   const meta = {count: rows.length, savedAt: new Date().toISOString(), fileName: fileName || ''};
   await window.storage.set(DAY_ROWS_PREFIX + date, JSON.stringify(rows), true);
   await window.storage.set(DAY_META_PREFIX + date, JSON.stringify(meta), true);
